@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Store | Shop Best Products</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        header {
+            padding: 4rem 5%;
+            text-align: center;
+            background: white;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY STORE</div>
+    <div>
+        <a href="#products" style="margin-right:20px;text-decoration:none;color:var(--dark);">
+            Products
+        </a>
+        <button>
+            Cart (<span id="cart-count">0</span>)
+        </button>
+    </div>
+</nav>
+
+<header>
+    <h1>Quality Products, Delivered Fast.</h1>
+    <p>Explore our curated collection of premium essentials.</p>
+</header>
+
+<div class="container" id="products">
+    <div class="grid">
+
+        <div class="card">
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd">
+            <h3>Premium Headphones</h3>
+            <p>Noise-cancelling wireless headphones for daily use.</p>
+            <div class="price">$199.00</div>
+            <button class="buy-btn"
+            onclick="addToCart('Premium Headphones',199)">
+            Add to Cart
+            </button>
+        </div>
+
+        <div class="card">
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b">
+            <h3>Smart Watch</h3>
+            <p>Track fitness and notifications seamlessly.</p>
+            <div class="price">$249.00</div>
+            <button class="buy-btn"
+            onclick="addToCart('Smart Watch',249)">
+            Add to Cart
+            </button>
+        </div>
+
+        <div class="card">
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc">
+            <h3>Leather Wallet</h3>
+            <p>Hand-crafted genuine leather with RFID protection.</p>
+            <div class="price">$45.00</div>
+            <button class="buy-btn"
+            onclick="addToCart('Leather Wallet',45)">
+            Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 My Store. Powered by GitHub Pages.</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCartUI() {
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+    alert(name + " added to cart 🛒");
+}
+
+updateCartUI();
+</script>
+
+</body>
+</html>
